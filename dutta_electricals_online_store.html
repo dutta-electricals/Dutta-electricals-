@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10213b">
+<title>Dutta Electricals | Online Store</title>
+<style>
+:root{--navy:#10213b;--blue:#1559a5;--gold:#ffc247;--bg:#f4f7fb;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17243a;font:16px/1.5 Arial,sans-serif}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #10213b30}
+.wrap{max-width:1120px;width:92%;margin:auto}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}.logo{font-weight:900;letter-spacing:.5px}.logo span{color:var(--gold)}.cartbtn,.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer}.cartbtn{background:var(--gold);color:#17243a}
+.hero{background:linear-gradient(120deg,#10213b,#1559a5);color:white;padding:54px 0}.hero h1{font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.08;margin:8px 0}.hero p{max-width:620px;color:#e0e9f5}.tag{color:var(--gold);font-size:.8rem;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+main{padding:34px 0 65px}.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}.tools input,.tools select,.field input,.field textarea{border:1px solid #d5deea;border-radius:9px;padding:12px;font:inherit;background:white}.tools input{flex:1;min-width:190px}.tools select{min-width:160px}
+.layout{display:grid;grid-template-columns:1fr 330px;gap:22px;align-items:start}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.product,.panel{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:16px;box-shadow:0 5px 18px #132b4a08}.emoji{height:90px;border-radius:10px;background:#edf4fc;display:grid;place-items:center;font-size:2.7rem}.product h3{font-size:1rem;margin:12px 0 3px}.product p{margin:0 0 12px;color:var(--muted);font-size:.88rem}.price{font-weight:800;color:var(--blue);font-size:.9rem}.add{background:var(--blue);color:white;width:100%;margin-top:10px}.panel{position:sticky;top:84px}.panel h2{font-size:1.2rem;margin:0 0 12px}.muted{color:var(--muted);font-size:.9rem}.cartline{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #edf0f5;font-size:.9rem}.qty{display:flex;gap:6px;align-items:center}.qty button{border:1px solid #d8e0eb;background:white;border-radius:6px;padding:2px 8px;cursor:pointer}.total{font-weight:800;font-size:1.1rem;display:flex;justify-content:space-between;padding:14px 0}.checkout{background:var(--gold);width:100%;color:#17243a}.empty{padding:20px 0;text-align:center;color:var(--muted)}
+dialog{border:0;border-radius:16px;width:min(560px,94vw);padding:0;box-shadow:0 20px 70px #07172b55}dialog::backdrop{background:#07172b99}.modal{padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.close{border:0;background:#eef2f7;border-radius:8px;padding:7px 11px;cursor:pointer}.field{display:grid;gap:5px;margin:12px 0}.field label{font-size:.9rem;font-weight:700}.field input,.field textarea{width:100%}.payopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.payopts label{border:1px solid #d8e1ed;border-radius:9px;padding:12px;cursor:pointer}.submit{background:var(--blue);color:white;width:100%;margin-top:12px}.notice{background:#fff8e8;border:1px solid #f5dfad;border-radius:9px;padding:10px;font-size:.85rem;color:#74500c;margin:12px 0}
+footer{background:#0b172a;color:#c5d0df;padding:24px 0;text-align:center;font-size:.9rem}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.panel{position:static}.products{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.products{grid-template-columns:1fr 1fr;gap:9px}.product{padding:10px}.emoji{height:72px}.nav{min-height:62px}.hero{padding:42px 0}}
+</style></head>
+<body>
+<header><div class="wrap nav"><div class="logo">DUTTA <span>ELECTRICALS</span></div><button class="cartbtn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 Cart (<b id="count">0</b>)</button></div></header>
+<section class="hero"><div class="wrap"><div class="tag">Shop online • Local store in Sonbad</div><h1>Electrical essentials,<br>just a few clicks away.</h1><p>Browse products, add items to your cart and send your order to Dutta Electricals. Choose UPI or Cash on Delivery at checkout.</p></div></section>
+<main class="wrap"><div class="tools"><input id="search" placeholder="Search products…" oninput="renderProducts()"><select id="category" onchange="renderProducts()"><option value="All">All categories</option><option>Lighting</option><option>Wires & Cables</option><option>Switches</option><option>Fans</option><option>Geysers</option><option>Accessories</option></select></div>
+<div class="layout"><section><div class="products" id="products"></div></section>
+<aside class="panel" id="cart"><h2>Your shopping cart</h2><div id="cartlines" class="empty">Your cart is empty.</div><div class="total"><span>Total</span><span id="total">₹0</span></div><button class="btn checkout" onclick="openCheckout()">Proceed to checkout</button><p class="muted">Product prices and availability are confirmed by the shop when your order is received.</p></aside></div></main>
+<footer><div class="wrap"><b>Dutta Electricals</b><br>Village Sonbad, PIN 815351, Near Dutta Sweets<br>Call: <a style="color:white" href="tel:7258953858">7258953858</a></div></footer>
+<dialog id="checkout"><div class="modal"><div class="modalhead"><h2>Place your order</h2><button class="close" onclick="document.getElementById('checkout').close()">✕</button></div>
+<div class="notice">UPI ID: <strong>laxmandutta33-1@oksbi</strong><br>For UPI orders, first send your order. The shop will confirm the final amount; pay only after confirming the amount and recipient in your UPI app.</div>
+<form id="orderform" onsubmit="placeOrder(event)">
+<div class="field"><label for="customer">Full name</label><input id="customer" required autocomplete="name"></div>
+<div class="field"><label for="phone">Mobile number</label><input id="phone" required type="tel" pattern="[0-9+\-\s]{10,15}" autocomplete="tel"></div>
+<div class="field"><label for="address">Delivery address</label><textarea id="address" rows="2" required></textarea></div>
+<div class="field"><label>Payment preference</label><div class="payopts"><label><input type="radio" name="payment" value="UPI" required> UPI</label><label><input type="radio" name="payment" value="Cash on Delivery"> Cash on Delivery</label></div></div>
+<button class="btn submit" type="submit">Send order on WhatsApp</button></form></div></dialog>
+<script>
+const catalog=[
+{name:"LED Bulb",cat:"Lighting",icon:"💡",desc:"Energy-saving lighting option"},
+{name:"LED Batten / Tube Light",cat:"Lighting",icon:"🔆",desc:"Lighting for rooms and shops"},
+{name:"Electrical Wire",cat:"Wires & Cables",icon:"〰️",desc:"Ask for size, length and brand"},
+{name:"Cable",cat:"Wires & Cables",icon:"🧵",desc:"Options for different requirements"},
+{name:"Switch",cat:"Switches",icon:"🔘",desc:"Everyday electrical fittings"},
+{name:"Socket & Plug",cat:"Switches",icon:"🔌",desc:"Home and shop accessories"},
+{name:"Ceiling Fan",cat:"Fans",icon:"🌀",desc:"Ask about available models"},
+{name:"Geyser",cat:"Geysers",icon:"♨️",desc:"Water-heating options"},
+{name:"Iron",cat:"Accessories",icon:"♨️",desc:"Home electrical appliance"},
+{name:"Extension Board",cat:"Accessories",icon:"🔋",desc:"Useful power accessories"},
+{name:"MCB",cat:"Accessories",icon:"⚡",desc:"Electrical protection products"},
+{name:"Electrical Tools",cat:"Accessories",icon:"🧰",desc:"Tools for electrical work"}
+];
+let cart={};
+const money=n=>"₹"+n.toLocaleString("en-IN");
+function renderProducts(){let q=document.getElementById('search').value.toLowerCase(),c=document.getElementById('category').value;let items=catalog.filter(p=>(c==="All"||p.cat===c)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));document.getElementById('products').innerHTML=items.map(p=>`<article class="product"><div class="emoji">${p.icon}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="price">Price: Confirm with shop</div><button class="btn add" onclick="add('${p.name.replace(/'/g,"\\'")}')">Add to cart</button></article>`).join('')||'<p>No products found.</p>'}
+function add(name){cart[name]=(cart[name]||0)+1;renderCart()}
+function change(name,d){cart[name]+=d;if(cart[name]<=0)delete cart[name];renderCart()}
+function renderCart(){let entries=Object.entries(cart),count=entries.reduce((s,[n,q])=>s+q,0);document.getElementById('count').textContent=count;document.getElementById('cartlines').className=entries.length?'':'empty';document.getElementById('cartlines').innerHTML=entries.length?entries.map(([n,q])=>`<div class="cartline"><span>${n}<br><small class="muted">Price confirmed by shop</small></span><span class="qty"><button onclick="change('${n.replace(/'/g,"\\'")}',-1)">−</button>${q}<button onclick="change('${n.replace(/'/g,"\\'")}',1)">+</button></span></div>`).join(''):'Your cart is empty.';document.getElementById('total').textContent='To be confirmed'}
+function openCheckout(){if(!Object.keys(cart).length){alert('Please add at least one product to your cart.');return}document.getElementById('checkout').showModal()}
+function placeOrder(e){e.preventDefault();let f=new FormData(e.target),items=Object.entries(cart).map(([n,q])=>`${n} x ${q}`).join('\n');let method=f.get('payment');let msg=`New order - Dutta Electricals%0AName: ${encodeURIComponent(f.get('customer'))}%0AMobile: ${encodeURIComponent(f.get('phone'))}%0AAddress: ${encodeURIComponent(f.get('address'))}%0APayment preference: ${encodeURIComponent(method)}%0AItems:%0A${encodeURIComponent(items)}%0AUPI ID for payment (if UPI selected): laxmandutta33-1@oksbi%0APrices: Please confirm availability and final total.`;let url='https://wa.me/917258953858?text='+msg;window.open(url,'_blank');}
+renderProducts();renderCart();
+</script></body></html>
